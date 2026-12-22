@@ -1,179 +1,156 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Store } from "../lib/types";
-import { ProductCard } from "./product";
-import { Reveal, Marquee, SectionHead } from "./ui";
+import { money } from "../lib/format";
 import { Newsletter } from "./forms";
-import { stars } from "../lib/format";
+import { FilmInit } from "./film";
 
-function Hero({ store }: { store: Store }) {
-  const h = store.hero; const v = store.theme.hero;
-  const ctas = (
-    <div className="hero-ctas">
-      <Link className="btn accent" href={h.ctaHref}>{h.cta} →</Link>
-      <Link className="btn ghost" href={`/${store.slug}/about`}>Our story</Link>
-    </div>
-  );
-  if (v === "split") return (
-    <section className="hero hero-split">
-      <div className="hero-copy">
-        <p className="eyebrow">{h.eyebrow}</p><h1 className="display">{h.title}</h1><p>{h.sub}</p>{ctas}
-      </div>
-      <div className="hero-img"><Image src={h.image} alt={`${store.brand} — ${store.industry}`} fill sizes="50vw" priority /></div>
-    </section>
-  );
-  if (v === "fullbleed") return (
-    <section className="hero hero-full">
-      <div className="bgimg"><Image src={h.image} alt={`${store.brand} — ${store.industry}`} fill sizes="100vw" priority /></div>
-      <div className="wrap hero-copy" style={{ paddingLeft: 0 }}>
-        <p className="eyebrow" style={{ color: "#fff" }}>{h.eyebrow}</p><h1 className="display">{h.title}</h1><p>{h.sub}</p>{ctas}
-      </div>
-    </section>
-  );
-  if (v === "centered") return (
-    <section className="hero hero-centered wrap">
-      <p className="eyebrow">{h.eyebrow}</p><h1 className="display">{h.title}</h1><p>{h.sub}</p>{ctas}
-      <div className="hero-img"><Image src={h.image} alt={`${store.brand} — ${store.industry}`} fill sizes="90vw" priority /></div>
-    </section>
-  );
-  if (v === "asymmetric") return (
-    <section className="hero wrap"><div className="hero-asym">
-      <div>
-        <p className="eyebrow">{h.eyebrow}</p>
-        <h1 className="display" style={{ margin: "1rem 0 1.3rem" }}>{h.title}</h1>
-        <p className="muted" style={{ fontSize: "1.12rem", lineHeight: 1.7, maxWidth: "32rem", marginBottom: "2rem" }}>{h.sub}</p>{ctas}
-      </div>
-      <div className="imgs">
-        <div className="a"><Image src={h.image} alt={`${store.brand} — ${store.industry}`} fill sizes="45vw" priority /></div>
-        {h.image2 && <div className="b"><Image src={h.image2} alt={`${store.brand} detail`} fill sizes="25vw" /></div>}
-      </div>
-    </div></section>
-  );
-  if (v === "cinematic") return (
-    <section className="hero hero-cine">
-      <div className="bgimg"><Image src={h.image} alt="" fill sizes="100vw" priority /></div>
-      <div className="inner wrap">
-        <p className="eyebrow">{h.eyebrow}</p><h1 className="display">{h.title}</h1><p>{h.sub}</p>{ctas}
-      </div>
-    </section>
-  );
-  // poster
-  const words = h.title.split(" ");
-  return (
-    <section className="hero hero-poster wrap">
-      <p className="eyebrow">{h.eyebrow}</p>
-      <h1 className="display">{words.slice(0, -1).join(" ")} <em>{words[words.length - 1]}</em></h1>
-      <div className="row">
-        <div><p className="muted" style={{ fontSize: "1.15rem", lineHeight: 1.7, marginBottom: "2rem" }}>{h.sub}</p>{ctas}</div>
-        <div className="hero-img"><Image src={h.image} alt={`${store.brand} — ${store.industry}`} fill sizes="60vw" priority /></div>
-      </div>
-    </section>
-  );
-}
+/* Fern & Field — botanical calm. Apothecary-meets-editorial:
+   fern light, cream paper, sage glass, concentrations on the label.
+   Subtraction first: full-bleed scenes, poster serif, one CTA each. */
+
+const words = (text: string) =>
+  text.split(" ").map((w, i) => (
+    <span key={i} className="ff-word">{w} </span>
+  ));
 
 export function StoreHome({ store }: { store: Store }) {
   const b = `/${store.slug}`;
-  const best = [...store.products].sort((a, c) => c.reviews - a.reviews).slice(0, 4);
-  const featured = store.products.filter(p => !best.includes(p)).slice(0, 4);
-  const sections: Record<string, React.ReactNode> = {};
-  sections.collections = (
-
-      <section className="section wrap">
-        <SectionHead eyebrow="Collections" title="Shop by collection" href={`${b}/shop`} linkText="Shop all" />
-        <div className="grid-3">
-          {store.collections.map((c, i) => (
-            <Reveal key={c.slug} delay={i * 90}>
-              <Link className="tile" href={`${b}/collections/${c.slug}`}>
-                <Image src={c.image} alt={c.name} fill sizes="(max-width:720px) 92vw, 33vw" />
-                <div className="tile-copy"><h3>{c.name}</h3><p>{c.tagline}</p><p style={{ marginTop: ".7rem", fontWeight: 700 }}>Explore →</p></div>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-  );
-  sections.bestsellers = (
-      <section className="section wrap" style={{ paddingTop: 0 }}>
-        <SectionHead eyebrow="Bestsellers" title="Most loved right now" href={`${b}/shop`} />
-        <div className="grid-products">{best.map((p, i) => <ProductCard key={p.slug} store={store} product={p} delay={i * 70} />)}</div>
-      </section>
-  );
-  sections.story = (
-      <section className="section wrap" style={{ paddingTop: 0 }}>
-        <div className="story">
-          <Reveal><div className="img"><Image src={store.story.image} alt={`The ${store.brand} story`} fill sizes="(max-width:900px) 92vw, 45vw" /></div></Reveal>
-          <Reveal delay={120}><div>
-            <p className="eyebrow">{store.story.eyebrow}</p>
-            <h2 className="display">{store.story.title}</h2>
-            {store.story.body.slice(0, 2).map((p, i) => <p key={i}>{p}</p>)}
-            <p style={{ marginTop: "1.4rem" }}><Link className="btn ghost" href={`${b}/about`}>Read our story</Link></p>
-            <div className="stats">{store.story.stats.map(s => <div key={s.label}><b>{s.value}</b><span>{s.label}</span></div>)}</div>
-          </div></Reveal>
-        </div>
-      </section>
-  );
-  sections.values = (
-      <section className="section values"><div className="wrap">
-        <SectionHead eyebrow="Why us" title={`The ${store.brand} difference`} />
-        <div className="grid-3">
-          {store.values.slice(0, 3).map((v, i) => (
-            <Reveal key={v.title} delay={i * 90}><div className="value">
-              <p className="num">0{i + 1}</p><h3>{v.title}</h3><p>{v.body}</p>
-            </div></Reveal>
-          ))}
-        </div>
-      </div></section>
-  );
-  sections.edit = (
-      <section className="section wrap">
-        <SectionHead eyebrow="The edit" title="New & noteworthy" href={`${b}/shop`} />
-        <div className="grid-products">{featured.map((p, i) => <ProductCard key={p.slug} store={store} product={p} delay={i * 70} />)}</div>
-      </section>
-  );
-  sections.reviews = (
-      <section className="section wrap" style={{ paddingTop: 0 }}>
-        <SectionHead eyebrow="Reviews" title="Loved by customers" />
-        <div className="grid-3">
-          {store.testimonials.map((t, i) => (
-            <Reveal key={t.name} delay={i * 90}><figure className="testi">
-              <p className="rating">{stars(5)}</p><p>“{t.quote}”</p>
-              <figcaption className="who"><b>{t.name}</b> · {t.role}</figcaption>
-            </figure></Reveal>
-          ))}
-        </div>
-      </section>
-  );
-  sections.journal = (
-      <section className="section wrap" style={{ paddingTop: 0 }}>
-        <SectionHead eyebrow="Journal" title="Stories & guides" href={`${b}/journal`} linkText="All stories" />
-        <div className="grid-3">
-          {store.articles.map((a, i) => (
-            <Reveal key={a.slug} delay={i * 90}><article className="article-card">
-              <Link href={`${b}/journal/${a.slug}`}><div className="card-img">
-                <Image src={a.image} alt={a.title} fill sizes="(max-width:720px) 92vw, 33vw" /></div></Link>
-              <p className="meta" style={{ marginTop: "1.1rem" }}>{a.date} · {a.readMins} min read</p>
-              <h3><Link href={`${b}/journal/${a.slug}`}>{a.title}</Link></h3>
-              <p>{a.excerpt}</p>
-              <p style={{ marginTop: ".9rem" }}><Link className="link-arrow" href={`${b}/journal/${a.slug}`}>Read story →</Link></p>
-            </article></Reveal>
-          ))}
-        </div>
-      </section>
-  );
-  const order: Record<string, string[]> = {
-    quiet: ["collections", "story", "bestsellers", "values", "journal", "edit", "reviews"],
-    calm: ["collections", "bestsellers", "story", "values", "edit", "reviews", "journal"],
-    glam: ["bestsellers", "collections", "edit", "story", "reviews", "values", "journal"],
-    bold: ["bestsellers", "values", "collections", "edit", "reviews", "story", "journal"],
-    playful: ["bestsellers", "collections", "reviews", "story", "edit", "values", "journal"],
+  const picks = ["meadow-cleansing-milk", "fernlight-vitamin-c-serum", "hedgerow-barrier-cream", "seed-and-stem-face-oil"];
+  const notes: Record<string, string> = {
+    "meadow-cleansing-milk": "Oat + cold-pressed sunflower · pH 5.5 · fragrance-free · 200ml",
+    "fernlight-vitamin-c-serum": "12% stabilised vitamin C + ferulic acid · mornings · 30ml",
+    "hedgerow-barrier-cream": "Ceramides + plant squalane + shea · refillable · 50ml",
+    "seed-and-stem-face-oil": "Nine cold-pressed seed oils · dry-touch finish · 30ml",
   };
-  const seq = order[store.theme.motion || "calm"] || order.calm;
+  const best = picks.map(slug => store.products.find(p => p.slug === slug)!).filter(Boolean);
   return (
-    <>
-      <Hero store={store} />
-      {store.theme.hero !== "cinematic" && <Marquee items={store.theme.marquee} />}
-      {seq.map(k => <div key={k}>{sections[k]}</div>)}
-      <Newsletter store={store} />
-    </>
+    <div className="ff">
+      <FilmInit />
+
+      <section className="ff-hero">
+        <div className="ff-hero-media">
+          <Image className="ff-hero-img" src="/img/hero.webp" alt="Sage-green Fern and Field cream jar in fern-filtered morning light" fill priority sizes="100vw" />
+          <div className="ff-hero-scrim" aria-hidden="true" />
+        </div>
+        <div className="ff-hero-copy">
+          <p className="ff-eyebrow ff-hero-fade">Portland — small-batch botanical skincare</p>
+          <h1 className="ff-h1">
+            <span className="ff-line"><span>Skin, tended</span></span>
+            <span className="ff-line"><span>like a <em>garden.</em></span></span>
+          </h1>
+          <p className="ff-hero-sub ff-hero-fade">Cold-pressed plant oils, gentle actives at printed concentrations, and no claim we cannot stand behind.</p>
+          <p className="ff-cta ff-hero-fade"><Link href={`${b}/shop`}>Shop the ritual</Link></p>
+        </div>
+        <div className="ff-scrollcue ff-hero-fade" aria-hidden="true"><span>Scroll</span><i /></div>
+      </section>
+
+      <section className="ff-manifesto">
+        <p className="ff-manifesto-text">
+          {words("Most skincare asks your skin to do more. Ours asks less of it — fewer steps, honest percentages, and time to work.")}
+        </p>
+        <div className="ff-numbers" data-ff-reveal>
+          <div><strong>12%</strong><span>Stabilised vitamin C in Fernlight — printed on the front label</span></div>
+          <div><strong>8%</strong><span>PHA in our exfoliant: surface-smooth, twice weekly, no sting</span></div>
+          <div><strong>pH 5.5</strong><span>Meadow Cleansing Milk, matched to skin, never squeaky</span></div>
+          <div><strong>0</strong><span>Added fragrance in every leave-on product we make</span></div>
+        </div>
+      </section>
+
+      <section aria-label="Collections">
+        <Link className="ff-chapter ff-ch-cleanse" href={`${b}/collections/cleanse`}>
+          <span className="ff-chapter-media"><Image className="ff-chapter-img" src="/img/cleanse.webp" alt="Fern and Field cleansing milk bottle beside a bowl of water and oat sprigs" fill sizes="100vw" /></span>
+          <span className="ff-chapter-copy">
+            <span className="ff-kicker">Step one — Collection</span>
+            <span className="ff-chapter-title">Cleanse</span>
+            <span className="ff-chapter-note">Milks &amp; essences that never strip the barrier · from $36</span>
+            <span className="ff-go">View Cleanse →</span>
+          </span>
+        </Link>
+        <Link className="ff-chapter ff-ch-treat" href={`${b}/collections/treat`}>
+          <span className="ff-chapter-media"><Image className="ff-chapter-img" src="/img/treat.webp" alt="Amber Fern and Field serum bottle backlit through fern fronds" fill sizes="100vw" /></span>
+          <span className="ff-chapter-copy right">
+            <span className="ff-kicker">Step two — Collection</span>
+            <span className="ff-chapter-title">Treat</span>
+            <span className="ff-chapter-note">Serums, oils &amp; masks, percentages printed · from $42</span>
+            <span className="ff-go">View Treat →</span>
+          </span>
+        </Link>
+        <Link className="ff-chapter ff-ch-moisturise" href={`${b}/collections/moisturise`}>
+          <span className="ff-chapter-media"><Image className="ff-chapter-img" src="/img/moisturise.webp" alt="Open Fern and Field barrier cream jar with shea nuts and a fern frond" fill sizes="100vw" /></span>
+          <span className="ff-chapter-copy">
+            <span className="ff-kicker">Step three — Collection</span>
+            <span className="ff-chapter-title">Moisturise</span>
+            <span className="ff-chapter-note">Ceramide creams, SPF &amp; mists that behave · from $24</span>
+            <span className="ff-go">View Moisturise →</span>
+          </span>
+        </Link>
+      </section>
+
+      <section className="ff-pieces">
+        <div data-ff-reveal>
+          <p className="ff-eyebrow">Most reordered</p>
+          <h2 className="ff-h2">Four bottles,<br />a whole <em>routine.</em></h2>
+        </div>
+        <div className="ff-pieces-grid">
+          {best.map((p, i) => (
+            <Link key={p.slug} className={`ff-piece ${i % 2 ? "offset" : ""}`} href={`${b}/products/${p.slug}`} data-ff-reveal>
+              <span className="ff-piece-media"><Image className="ff-piece-img" src={p.images[0]} alt={`${p.name} in fern light`} fill sizes="(max-width:720px) 88vw, 42vw" /></span>
+              <span className="ff-piece-meta"><span>{p.name}</span><span>{money(p.price)}</span></span>
+              <span className="ff-piece-note">{notes[p.slug]}</span>
+            </Link>
+          ))}
+        </div>
+        <p className="ff-pieces-more" data-ff-reveal><Link href={`${b}/shop`}>Shop all ten products</Link></p>
+      </section>
+
+      <section className="ff-label">
+        <p className="ff-eyebrow" data-ff-reveal>The label, read aloud</p>
+        <h2 className="ff-h2" data-ff-reveal>What is in it,<br /><em>how much,</em> and why.</h2>
+        <div className="ff-spec" data-ff-reveal>
+          <div><span>Vitamin C</span><strong>12%</strong><p>Stabilised, with ferulic acid and kakadu plum. Brightens the look of tone over six to eight weeks of mornings.</p></div>
+          <div><span>PHA</span><strong>8%</strong><p>Polyhydroxy acid — larger molecules, surface only. Smooths texture twice a week without the sting of stronger acids.</p></div>
+          <div><span>Ceramides</span><strong>3 types</strong><p>With plant squalane and shea in Hedgerow, for skin that feels tight, flaky or over-exfoliated.</p></div>
+          <div><span>Seed oils</span><strong>9, cold-pressed</strong><p>Rosehip, sea buckthorn, borage and six quieter workhorses. Fourteen of our botanicals grow within 50 miles of the studio.</p></div>
+        </div>
+        <blockquote className="ff-quote" data-ff-reveal>
+          <p>“As an esthetician I read INCI lists for a living. Fern &amp; Field is one of the few botanical lines where the formulas are as considered as the branding — sensible percentages, no fragrance in the leave-ons, nothing there for show.”</p>
+          <footer>Grace Okafor · Licensed esthetician</footer>
+        </blockquote>
+      </section>
+
+      <section className="ff-chapter ff-bench">
+        <span className="ff-chapter-media"><Image className="ff-chapter-img" src="/img/nursery.webp" alt="Hands labelling a jar at the Fern and Field nursery formulation bench" fill sizes="100vw" /></span>
+        <span className="ff-chapter-copy">
+          <span className="ff-kicker">The nursery bench</span>
+          <span className="ff-chapter-title small">Small batches,<br />dated by hand.</span>
+          <Link className="ff-go ff-bench-link" href={`${b}/about`}>Our story →</Link>
+        </span>
+      </section>
+
+      <section className="ff-routine">
+        <p className="ff-eyebrow" data-ff-reveal>The routine</p>
+        <h2 className="ff-h2" data-ff-reveal>Three steps.<br /><em>Then leave it alone.</em></h2>
+        <ol className="ff-steps">
+          <li data-ff-reveal><span>AM</span><div><h3>Morning</h3><p>Rinse with water or Meadow Milk, pat on Rainwater Essence while skin is damp, Fernlight Vitamin C, Hedgerow if you are dry — then Field Day SPF 50, two finger-lengths, every day.</p></div></li>
+          <li data-ff-reveal><span>PM</span><div><h3>Evening</h3><p>Meadow Milk massaged in for a full minute lifts makeup and SPF in one cleanse. Essence, then Hedgerow; press two or three drops of Seed &amp; Stem over the top in winter.</p></div></li>
+          <li data-ff-reveal><span>2×</span><div><h3>Twice a week</h3><p>Gentle Turnover 8% PHA on a dry evening, or the Clay &amp; Oat Mask for ten minutes. Never both on the same night, and never on skin that is already stinging.</p></div></li>
+          <li data-ff-reveal><span>?</span><div><h3>Not sure where to start?</h3><p>Sensitive or reactive: the barrier trio — Meadow, Hedgerow, Field Day — one new product at a time, patch-tested along the jaw. Dry: add Seed &amp; Stem at night. Combination: swap Hedgerow for the mist and SPF gel-cream by day.</p></div></li>
+        </ol>
+        <div className="ff-care" data-ff-reveal>
+          <div><h3>Refills, not rebuys</h3><p>Keep the glass, order the refill pouch — 80% less material, a lower price, and pouches return to us free. 10% off your first ritual with FERN10; shipping is free over $60.</p><Link href={`${b}/faq`}>How refills work →</Link></div>
+          <div><h3>From the journal</h3><p>Barrier-first routines, reading an ingredient list without a chemistry degree, and a field guide to winter skin.</p><Link href={`${b}/journal/barrier-first-routine`}>Barrier first: the routine order →</Link></div>
+        </div>
+      </section>
+
+      <section className="ff-closing">
+        <h2 className="ff-closing-h">
+          <span className="ff-closing-line"><span>Begin with</span></span>
+          <span className="ff-closing-line"><span><em>three</em> steps.</span></span>
+        </h2>
+        <p className="ff-cta" data-ff-reveal><Link href={`${b}/shop`}>Shop the ritual</Link></p>
+        <div className="ff-newsletter" data-ff-reveal><Newsletter store={store} /></div>
+      </section>
+    </div>
   );
 }

@@ -14,15 +14,15 @@ export const fernField: Store = {
     bg: "#f3f5ee",
     surface: "#fbfcF7",
     ink: "#1e2b1f",
-    muted: "#667363",
-    accent: "#4a6b4f",
+    muted: "#4d5c4a",
+    accent: "#3d5c42",
     accentInk: "#ffffff",
     line: "#dde3d2",
     dark: "#16211a",
     darkInk: "#e8efe0",
     fontDisplay: "fraunces",
     fontBody: "karla",
-    radius: "16px",
+    radius: "2px",
     accentOnDark: "#8fae94", motion: "calm", imgFilter: "saturate(.9) hue-rotate(-4deg)",
     hero: "split",
     header: "classic",
@@ -36,8 +36,8 @@ export const fernField: Store = {
     sub: "Cleansers, serums and moisturisers built on cold-pressed plant oils and gentle actives — no fragrance where it does not belong, no claims we cannot stand behind.",
     cta: "Shop the ritual",
     ctaHref: "/fern-field/shop",
-    image: "https://images.pexels.com/photos/8101134/pexels-photo-8101134.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    image2: "https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1200&q=80",
+    image: "/img/hero.webp",
+    image2: "/img/nursery.webp",
   },
   story: {
     eyebrow: "Our story",
@@ -47,7 +47,7 @@ export const fernField: Store = {
       "We still work the way a nursery does: slowly, seasonally, and with respect for what a plant can and cannot do. Botanical oils are cold-pressed in small runs and dated by hand. Where a lab-made ingredient genuinely outperforms a plant extract — a stabilised vitamin C, a well-studied peptide — we use it and say so on the label. Honesty about the formula matters more to us than a marketing story about purity.",
       "Every Fern & Field bottle is glass, refillable, and designed to be kept. We would rather sell you a refill at a fair price than a new bottle at a silly one, and we would rather you finish a product slowly and happily than chase a twelve-step routine you will abandon by February.",
     ],
-    image: "https://images.unsplash.com/photo-1470058869958-2a77ade41c02?auto=format&fit=crop&w=1200&q=80",
+    image: "/img/nursery.webp",
     stats: [
       { value: "92%", label: "Naturally derived, average across the range" },
       { value: "14", label: "Botanicals grown within 50 miles of our studio" },
@@ -70,19 +70,19 @@ export const fernField: Store = {
       slug: "cleanse",
       name: "Cleanse",
       tagline: "Milks, gels and balms that clean without stripping the barrier you are trying to protect.",
-      image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
+      image: "/img/cleanse.webp",
     },
     {
       slug: "treat",
       name: "Treat",
       tagline: "Serums, oils, masks and exfoliants — the targeted step, kept deliberately simple.",
-      image: "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=1200&q=80",
+      image: "/img/treat.webp",
     },
     {
       slug: "moisturise",
       name: "Moisturise",
       tagline: "Creams, SPF and mists that seal in hydration and behave under makeup.",
-      image: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=1200&q=80",
+      image: "/img/moisturise.webp",
     },
   ],
   products: [
@@ -98,7 +98,7 @@ export const fernField: Store = {
       description: "Meadow is a lotion-textured cleanser built on oat extract and cold-pressed sunflower oil. It dissolves makeup, sunscreen and city grime, then rinses to a soft, comfortable finish — never squeaky, never filmy. Massage it in for a full minute and it doubles as the calmest part of your evening.",
       details: ["Non-foaming milk texture, pH 5.5", "Oat extract and sunflower oil base", "Removes makeup and SPF in one cleanse", "Fragrance-free; 200ml refillable glass"],
       images: [
-        "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
+        "/img/meadow-cleansing-milk.webp",
         "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=1200&q=80",
       ],
       variants: [
@@ -121,7 +121,7 @@ export const fernField: Store = {
       description: "Fernlight pairs 12% stabilised vitamin C with ferulic acid and kakadu plum extract in a water-light gel that layers without pilling. Used each morning under moisturiser and SPF, it helps skin look brighter and more even in tone over six to eight weeks. The amber glass and airless pump keep the formula potent to the last drop.",
       details: ["12% stabilised vitamin C plus ferulic acid", "Water-light gel, layers under makeup", "Fragrance-free; suitable for daily morning use", "30ml amber glass, airless pump"],
       images: [
-        "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=1200&q=80",
+        "/img/fernlight-vitamin-c-serum.webp",
         "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1200&q=80",
       ],
       variants: [
@@ -141,7 +141,7 @@ export const fernField: Store = {
       description: "Hedgerow is our richest moisturiser: ceramides, squalane and shea butter whipped into a cream that feels substantial without sitting heavy. It is the one we reach for in winter, after flights, and whenever skin feels tight, flaky or over-exfoliated. A little goes a long way — the jar lasts most people three months.",
       details: ["Ceramides and plant squalane", "Rich but non-greasy finish", "Fragrance-free, suitable for sensitive skin", "50ml glass jar, refillable"],
       images: [
-        "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=1200&q=80",
+        "/img/hedgerow-barrier-cream.webp",
         "https://images.unsplash.com/photo-1599305090598-fe179d501227?auto=format&fit=crop&w=1200&q=80",
       ],
       variants: [
@@ -162,7 +162,7 @@ export const fernField: Store = {
       description: "Our founding product, refined over a decade. Nine cold-pressed oils — rosehip, sea buckthorn, borage and six quieter workhorses — blended to absorb like a dry oil while leaving skin supple and lit from within. Press two or three drops over moisturiser at night, or mix one into foundation for a dewier finish.",
       details: ["Nine cold-pressed botanical oils", "Dry-touch finish, no greasy residue", "Naturally scented by the oils themselves", "30ml glass with measured dropper"],
       images: [
-        "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1200&q=80",
+        "/img/seed-and-stem-face-oil.webp",
         "https://images.unsplash.com/photo-1552046122-03184de85e08?auto=format&fit=crop&w=1200&q=80",
       ],
       variants: [

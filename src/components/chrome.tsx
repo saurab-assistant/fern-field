@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import type { Store } from "../lib/types";
 import { useCart } from "../lib/cart";
 import { money } from "../lib/format";
-import { BackToTop } from "./ui";
 
 const I = {
   search: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.8-3.8" /></svg>,
@@ -19,8 +18,17 @@ const I = {
 export function Header({ store }: { store: Store }) {
   const { count, setDrawerOpen, wishlist } = useCart();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const b = `/${store.slug}`;
+  const isHome = pathname === `/${store.slug}`;
+  useEffect(() => {
+    if (!isHome) return;
+    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.72);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isHome]);
   const links = [
     ["Shop", `${b}/shop`],
     ...store.collections.map(c => [c.name, `${b}/collections/${c.slug}`] as [string, string]),
@@ -33,8 +41,8 @@ export function Header({ store }: { store: Store }) {
   );
   return (
     <>
-      <div className="announce">{store.announcement}</div>
-      <header className={`header ${store.theme.header}`}>
+      {!isHome && <div className="announce">{store.announcement}</div>}
+      <header className={`header ${store.theme.header} ${isHome ? `overlay ${scrolled ? "solid" : ""}` : ""}`}>
         <div className="wrap header-in">
           <button className="icon-btn burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? I.close : I.menu}</button>
           {nav(links.slice(0, 5), "Primary")}
@@ -206,7 +214,6 @@ export function Footer({ store }: { store: Store }) {
           <span>Free shipping over {money(store.freeShipOver)}</span>
         </div>
       </div>
-      <BackToTop />
     </footer>
   );
 }

@@ -508,3 +508,128 @@ html{scroll-padding-top:96px}
 .card .wish{width:44px;height:44px}
 .marquee-pause{width:40px;height:40px}
 .remove-btn{min-height:40px}
+
+/* ================= Fern & Field — botanical calm ================= */
+.ff{background:#f6f4ec;color:#1e2b1f;overflow-x:clip}
+.ff-eyebrow{font-family:var(--font-body);font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;color:#3d5c42;margin:0 0 1.6rem;font-weight:600}
+.ff-cta{margin:3rem 0 0}
+.ff-cta a,.ff-pieces-more a,.ff-care a{font-family:var(--font-body);font-size:.8rem;letter-spacing:.32em;text-transform:uppercase;color:#1e2b1f;text-decoration:none;padding-bottom:.55rem;border-bottom:1px solid #3d5c42;transition:opacity .4s;font-weight:600}
+.ff-cta a:hover,.ff-pieces-more a:hover,.ff-care a:hover{opacity:.55}
+.ff-hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#f6f4ec}
+.ff-hero-media{position:absolute;inset:0}
+.ff-hero-img{object-fit:cover;object-position:68% 50%;will-change:transform}
+.ff-hero-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(246,244,236,.82) 0%,rgba(246,244,236,.38) 42%,transparent 68%),linear-gradient(0deg,rgba(246,244,236,.55),transparent 40%)}
+.ff-hero-copy{position:absolute;left:6vw;bottom:11vh;color:#1e2b1f;max-width:92vw}
+.ff-h1{font-family:var(--font-display);font-weight:400;font-size:clamp(3.4rem,9vw,9rem);line-height:1.0;letter-spacing:-.015em;margin:0}
+.ff-h1 em,.ff-h2 em,.ff-closing-h em{font-style:italic;color:#3d5c42}
+.ff-line{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.ff-line>span{display:block;will-change:transform}
+.ff-hero-sub{font-family:var(--font-body);font-size:clamp(1rem,1.6vw,1.22rem);line-height:1.65;margin:2.2rem 0 0;color:#2c3d2d}
+.ff-scrollcue{position:absolute;right:6vw;bottom:11vh;display:flex;flex-direction:column;align-items:center;gap:.9rem;color:#1e2b1f;font-size:.65rem;letter-spacing:.42em;text-transform:uppercase;writing-mode:vertical-rl}
+.ff-scrollcue i{width:1px;height:64px;background:linear-gradient(180deg,#3d5c42,transparent);display:block;animation:cueDrop 2.8s cubic-bezier(.65,0,.35,1) infinite;transform-origin:top}
+@keyframes cueDrop{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.ff-manifesto{min-height:92svh;display:flex;flex-direction:column;justify-content:center;gap:12vh;padding:16vh 8vw;background:radial-gradient(60% 50% at 72% 38%,rgba(143,174,148,.16),transparent 70%),#f6f4ec}
+.ff-manifesto-text{font-family:var(--font-display);font-size:clamp(2.4rem,5.6vw,5.6rem);line-height:1.14;font-weight:400;max-width:16em;margin:0;color:#1e2b1f}
+.ff-word{will-change:opacity}
+.ff-numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:3rem;width:100%;border-top:1px solid rgba(30,43,31,.22);padding-top:3.2rem}
+.ff-numbers strong{font-family:var(--font-display);font-weight:400;font-size:clamp(2.4rem,4.6vw,4.2rem);line-height:1;display:block;color:#3d5c42}
+.ff-numbers span{font-family:var(--font-body);font-size:.95rem;line-height:1.55;color:#43543f;display:block;margin-top:.8rem;max-width:16em}
+.ff-chapter{position:relative;display:block;height:108svh;min-height:640px;overflow:hidden;text-decoration:none;color:#1e2b1f;background:#eef0e4}
+.ff-chapter-media{position:absolute;inset:0;display:block}
+.ff-chapter-img{object-fit:cover;will-change:transform}
+.ff-chapter::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(246,244,236,.78),rgba(246,244,236,.12) 46%,transparent 62%)}
+.ff-chapter-copy{position:absolute;left:6vw;bottom:9vh;display:flex;flex-direction:column;gap:.5rem;z-index:2}
+.ff-chapter-copy.right{left:auto;right:6vw;text-align:right;align-items:flex-end}
+.ff-kicker{font-family:var(--font-body);font-size:.7rem;letter-spacing:.42em;text-transform:uppercase;color:#2f4a34;font-weight:700}
+.ff-chapter-title{font-family:var(--font-display);font-size:clamp(3.4rem,8.6vw,8.6rem);line-height:1;font-weight:400;padding-bottom:.1em}
+.ff-chapter-title.small{font-size:clamp(2.6rem,6.4vw,6.4rem);line-height:1.08}
+.ff-chapter-note{font-family:var(--font-body);font-size:clamp(1rem,1.5vw,1.18rem);color:#2c3d2d;margin-top:.6rem}
+.ff-go{font-family:var(--font-body);font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;margin-top:1.3rem;color:#1e2b1f;font-weight:700}
+.ff-bench-link{width:fit-content;border-bottom:1px solid #3d5c42;padding-bottom:.5rem;text-decoration:none}
+.ff-pieces{padding:14vh 6vw 16vh;background:#f6f4ec}
+.ff-h2{font-family:var(--font-display);font-size:clamp(2.9rem,7vw,7rem);line-height:1.02;font-weight:400;margin:0;color:#1e2b1f;letter-spacing:-.015em}
+.ff-pieces-grid{display:grid;grid-template-columns:1fr 1fr;gap:8vw 6vw;margin-top:10vh}
+.ff-piece{text-decoration:none;color:#1e2b1f;display:block}
+.ff-piece.offset{margin-top:9vh}
+.ff-piece-media{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;background:#e9ebdd}
+.ff-piece-img{object-fit:cover;will-change:transform;transition:scale 1.4s cubic-bezier(.19,1,.22,1)}
+.ff-piece:hover .ff-piece-img{scale:1.045}
+.ff-piece-meta{display:flex;justify-content:space-between;gap:1rem;padding-top:1.2rem;font-family:var(--font-body);font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.ff-piece-note{display:block;font-family:var(--font-body);font-size:1rem;line-height:1.55;color:#43543f;padding-top:.55rem}
+.ff-pieces-more{text-align:center;margin:12vh 0 0}
+.ff-label,.ff-routine{padding:16vh 6vw;background:#eef0e2}
+.ff-spec{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:10vh;border-top:1px solid rgba(30,43,31,.28)}
+.ff-spec>div{padding:2.4rem 2rem 2.4rem 0;border-bottom:1px solid rgba(30,43,31,.28)}
+.ff-spec span{font-family:var(--font-body);font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:#2f4a34;font-weight:700}
+.ff-spec strong{font-family:var(--font-display);font-weight:400;font-size:clamp(2rem,3.6vw,3.4rem);display:block;margin:.7rem 0 1rem;color:#1e2b1f}
+.ff-spec p,.ff-steps p,.ff-care p{font-family:var(--font-body);font-size:1.05rem;line-height:1.75;color:#33422f;margin:0;max-width:26em}
+.ff-quote{margin:14vh auto 0;max-width:56rem;text-align:center}
+.ff-quote p{font-family:var(--font-display);font-weight:400;font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.35;margin:0;color:#1e2b1f}
+.ff-quote footer{font-family:var(--font-body);font-size:.78rem;letter-spacing:.34em;text-transform:uppercase;color:#43543f;margin-top:2.2rem}
+.ff-steps{list-style:none;margin:10vh 0 0;padding:0}
+.ff-steps li{display:grid;grid-template-columns:8rem 1fr;gap:3rem;padding:3.4rem 0;border-top:1px solid rgba(30,43,31,.2);align-items:start}
+.ff-steps li:last-child{border-bottom:1px solid rgba(30,43,31,.2)}
+.ff-steps li>span{font-family:var(--font-display);font-style:italic;font-size:clamp(2rem,3.4vw,3rem);color:#3d5c42;line-height:1}
+.ff-steps h3,.ff-care h3{font-family:var(--font-display);font-weight:400;font-size:clamp(1.7rem,2.6vw,2.4rem);margin:0 0 1rem;color:#1e2b1f}
+.ff-care{display:grid;grid-template-columns:1fr 1fr;gap:5vw;margin-top:12vh}
+.ff-care a{display:inline-block;margin-top:1.6rem}
+.ff-closing{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16vh 6vw;background:radial-gradient(55% 45% at 50% 38%,rgba(143,174,148,.22),transparent 72%),#f6f4ec}
+.ff-closing-h{font-family:var(--font-display);font-size:clamp(3.6rem,10vw,10rem);line-height:1.02;font-weight:400;margin:0;color:#1e2b1f;letter-spacing:-.015em}
+.ff-closing-line{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.ff-closing-line>span{display:block}
+.ff-newsletter{margin-top:14vh;width:min(880px,92vw);text-align:left}
+.ff-newsletter .newsletter{padding:4.5rem 2rem;background:transparent}
+.ff-newsletter .wrap{max-width:560px;margin:0 auto;width:auto}
+/* minimal overlay header on home: menu / brand / bag */
+.header.overlay{position:fixed;left:0;right:0;top:0;background:transparent;border-bottom:none;backdrop-filter:none;color:#1e2b1f;transition:background .6s;z-index:70}
+.header.overlay .nav{display:none}
+.header.overlay .burger{display:grid;color:#1e2b1f}
+.header.overlay .header-icons .icon-btn:not(:last-child){display:none}
+.header.overlay .header-in{display:grid;grid-template-columns:1fr auto 1fr}
+.header.overlay .logo{text-align:center;color:#1e2b1f;font-weight:500;letter-spacing:.14em;font-size:1.15rem}
+.header.overlay .header-icons{justify-content:flex-end}
+.header.overlay .icon-btn{color:#1e2b1f}
+.header.overlay.solid{background:rgba(246,244,236,.88);backdrop-filter:blur(14px)}
+.header.overlay .mobile-nav{position:fixed;inset:0;background:rgba(246,244,236,.97);flex-direction:column;justify-content:center;align-items:center;gap:1.6rem;z-index:-1;padding-top:6rem;border-top:none}
+.header.overlay .mobile-nav.open{display:flex}
+.header.overlay .mobile-nav .navlink{font-family:var(--font-display);font-size:2.1rem;color:#1e2b1f}
+@media(max-width:720px){
+  .ff-hero-copy{left:7vw;bottom:10vh;right:7vw}
+  .ff-h1{font-size:14.5vw}
+  .ff-hero-img{object-position:72% 42%}
+  .ff-hero-scrim{background:linear-gradient(90deg,rgba(246,244,236,.88),rgba(246,244,236,.45) 72%),linear-gradient(0deg,rgba(246,244,236,.9),transparent 58%)}
+  .ff-hero-sub br{display:none}
+  .ff-scrollcue{display:none}
+  .ff-manifesto{padding:14vh 7vw;min-height:80svh}
+  .ff-numbers{grid-template-columns:1fr 1fr;gap:2.4rem}
+  .ff-chapter{height:92svh;min-height:560px}
+  .ff-chapter-copy{left:7vw;bottom:8vh;right:7vw}
+  .ff-chapter-copy.right{right:7vw}
+  .ff-chapter-title{font-size:12.5vw}
+  .ff-chapter-title.small{font-size:9.5vw}
+  .ff-ch-cleanse .ff-chapter-img{object-position:78% 50%}
+  .ff-ch-treat .ff-chapter-img{object-position:22% 50%}
+  .ff-ch-moisturise .ff-chapter-img{object-position:76% 50%}
+  .ff-bench .ff-chapter-img{object-position:68% 50%}
+  .ff-pieces-grid{grid-template-columns:1fr;gap:7vh}
+  .ff-piece.offset{margin-top:0}
+  .ff-pieces{padding:12vh 7vw}
+  .ff-label,.ff-routine{padding:12vh 7vw}
+  .ff-spec{grid-template-columns:1fr 1fr}
+  .ff-spec>div{padding-right:1.2rem}
+  .ff-care{grid-template-columns:1fr;gap:3.2rem}
+  .ff-steps li{grid-template-columns:3.4rem 1fr;gap:1.4rem;padding:2.6rem 0}
+  .ff-hero-sub{font-size:1rem}
+  .ff-h2{font-size:11.5vw}
+  .ff-closing-h{font-size:14vw}
+  .ff-newsletter{width:100%}
+  .ff-newsletter .newsletter{padding:3rem 1.1rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .ff-scrollcue i{animation:none}
+  .ff-piece-img{transition:none}
+}
+/* Fern & Field critic pass */
+.ff-newsletter .newsletter{color:#1e2b1f}
+.ff-newsletter .newsletter .eyebrow{color:#3d5c42}
+.ff-newsletter .newsletter p{color:#33422f;opacity:1}
